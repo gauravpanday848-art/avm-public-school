@@ -25,6 +25,7 @@ const navItems: NavItem[] = [
       { name: "Why Choose AVM", href: "/about/why-choose-avm" },
     ],
   },
+
   {
     name: "Academics",
     href: "/academics",
@@ -35,6 +36,7 @@ const navItems: NavItem[] = [
       { name: "Academic Calendar", href: "/academics/calendar" },
     ],
   },
+
   {
     name: "Admissions",
     href: "/admissions",
@@ -45,6 +47,7 @@ const navItems: NavItem[] = [
       { name: "Fee Structure", href: "/admissions/fees" },
     ],
   },
+
   {
     name: "Campus Life",
     href: "/campus-life",
@@ -56,6 +59,7 @@ const navItems: NavItem[] = [
       { name: "Achievements", href: "/achievements" },
     ],
   },
+
   {
     name: "Facilities",
     href: "/facilities",
@@ -67,6 +71,7 @@ const navItems: NavItem[] = [
       { name: "Sports Facilities", href: "/facilities/sports" },
     ],
   },
+
   {
     name: "Gallery",
     href: "/gallery",
@@ -77,6 +82,7 @@ const navItems: NavItem[] = [
       { name: "Events Gallery", href: "/gallery/events" },
     ],
   },
+
   {
     name: "News",
     href: "/news",
@@ -87,6 +93,13 @@ const navItems: NavItem[] = [
       { name: "Events", href: "/news/events" },
     ],
   },
+
+  // DIRECT CLICKABLE FEE PAYMENT
+  {
+    name: "Fee Payment",
+    href: "/fee-payment",
+  },
+
   {
     name: "Contact",
     href: "/contact",
@@ -133,11 +146,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="avm-container">
 
-        {/* MAIN NAVBAR */}
+        {/* ================= MAIN NAVBAR ================= */}
 
-        <div className="flex h-20 items-center justify-between gap-6">
+        <div className="flex min-h-20 items-center justify-between gap-4">
 
-          {/* LOGO */}
+          {/* ================= LOGO ================= */}
 
           <Link
             href="/"
@@ -159,22 +172,43 @@ export default function Navbar() {
             </div>
           </Link>
 
-          {/* DESKTOP NAVIGATION */}
+          {/* ================= DESKTOP NAVIGATION ================= */}
 
-          <nav className="hidden items-center gap-4 lg:flex">
+          <nav className="hidden items-center gap-2 xl:flex">
 
             {/* HOME */}
 
             <Link
               href="/"
-              className="whitespace-nowrap text-sm font-bold text-[var(--avm-navy)] transition-colors hover:text-[var(--avm-gold)]"
+              className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold text-[var(--avm-navy)] transition-colors hover:text-[var(--avm-gold)]"
             >
               Home
             </Link>
 
-            {/* MAIN DROPDOWNS */}
+            {/* MAIN NAV ITEMS */}
 
             {navItems.map((item) => {
+
+              /*
+               * IMPORTANT:
+               * Agar dropdown nahi hai,
+               * to direct clickable Link hoga.
+               *
+               * Fee Payment yahi case hai.
+               */
+
+              if (!item.dropdown) {
+                return (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className="whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold text-[var(--avm-navy)] transition-colors hover:text-[var(--avm-gold)]"
+                  >
+                    {item.name}
+                  </Link>
+                );
+              }
+
               const isOpen = openDropdown === item.name;
 
               return (
@@ -182,11 +216,14 @@ export default function Navbar() {
                   key={item.name}
                   className="relative"
                 >
+
+                  {/* DROPDOWN BUTTON */}
+
                   <button
                     type="button"
                     onClick={() => toggleDropdown(item.name)}
                     aria-expanded={isOpen}
-                    className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold transition-colors ${
+                    className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold transition-colors ${
                       isOpen
                         ? "text-[var(--avm-gold)]"
                         : "text-[var(--avm-navy)] hover:text-[var(--avm-gold)]"
@@ -195,7 +232,7 @@ export default function Navbar() {
                     {item.name}
 
                     <span
-                      className={`text-[10px] transition-transform duration-200 ${
+                      className={`text-[9px] transition-transform duration-200 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     >
@@ -203,8 +240,12 @@ export default function Navbar() {
                     </span>
                   </button>
 
+                  {/* DROPDOWN */}
+
                   {isOpen && (
                     <div className="absolute left-1/2 top-full mt-2 w-64 -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-2 shadow-[0_20px_50px_rgba(15,35,65,0.14)]">
+
+                      {/* OVERVIEW */}
 
                       <Link
                         href={item.href}
@@ -216,7 +257,9 @@ export default function Navbar() {
 
                       <div className="my-1 border-t border-slate-100" />
 
-                      {item.dropdown?.map((subItem) => (
+                      {/* SUB ITEMS */}
+
+                      {item.dropdown.map((subItem) => (
                         <Link
                           key={subItem.href}
                           href={subItem.href}
@@ -229,11 +272,12 @@ export default function Navbar() {
 
                     </div>
                   )}
+
                 </div>
               );
             })}
 
-            {/* LOGIN DROPDOWN */}
+            {/* ================= LOGIN ================= */}
 
             <div className="relative">
 
@@ -241,7 +285,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => toggleDropdown("Login")}
                 aria-expanded={openDropdown === "Login"}
-                className={`flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold transition-colors ${
+                className={`flex items-center gap-1 whitespace-nowrap rounded-lg px-2 py-2 text-sm font-bold transition-colors ${
                   openDropdown === "Login"
                     ? "text-[var(--avm-gold)]"
                     : "text-[var(--avm-navy)] hover:text-[var(--avm-gold)]"
@@ -250,7 +294,7 @@ export default function Navbar() {
                 Login
 
                 <span
-                  className={`text-[10px] transition-transform duration-200 ${
+                  className={`text-[9px] transition-transform duration-200 ${
                     openDropdown === "Login"
                       ? "rotate-180"
                       : ""
@@ -270,6 +314,7 @@ export default function Navbar() {
                       onClick={closeMenu}
                       className="group block rounded-xl px-4 py-3.5 transition hover:bg-[var(--avm-cream)]"
                     >
+
                       <div className="flex items-center justify-between">
 
                         <div className="font-black text-[var(--avm-navy)] group-hover:text-[var(--avm-gold)]">
@@ -283,6 +328,7 @@ export default function Navbar() {
                       </div>
 
                       <div className="mt-1 text-xs leading-5 text-slate-500">
+
                         {item.name === "Parent Login" &&
                           "Fees, results, attendance and school notices"}
 
@@ -291,7 +337,9 @@ export default function Navbar() {
 
                         {item.name === "Student Login" &&
                           "Results, attendance, notices and academic information"}
+
                       </div>
+
                     </Link>
                   ))}
 
@@ -300,7 +348,7 @@ export default function Navbar() {
 
             </div>
 
-            {/* APPLY NOW */}
+            {/* ================= APPLY NOW ================= */}
 
             <Link
               href="/admissions/apply"
@@ -311,7 +359,7 @@ export default function Navbar() {
 
           </nav>
 
-          {/* MOBILE MENU BUTTON */}
+          {/* ================= MOBILE MENU BUTTON ================= */}
 
           <button
             type="button"
@@ -321,7 +369,7 @@ export default function Navbar() {
               setMenuOpen((open) => !open);
               setOpenDropdown(null);
             }}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-[var(--avm-navy)] transition hover:bg-slate-50 lg:hidden"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-slate-200 text-[var(--avm-navy)] transition hover:bg-slate-50 xl:hidden"
           >
             <span className="text-xl">
               {menuOpen ? "✕" : "☰"}
@@ -330,10 +378,10 @@ export default function Navbar() {
 
         </div>
 
-        {/* MOBILE NAVIGATION */}
+        {/* ================= MOBILE NAVIGATION ================= */}
 
         {menuOpen && (
-          <div className="border-t border-slate-200 py-4 lg:hidden">
+          <div className="border-t border-slate-200 py-4 xl:hidden">
 
             <nav className="flex max-h-[calc(100vh-80px)] flex-col overflow-y-auto">
 
@@ -347,16 +395,37 @@ export default function Navbar() {
                 Home
               </Link>
 
-              {/* MAIN MOBILE DROPDOWNS */}
+              {/* NAV ITEMS */}
 
               {navItems.map((item) => {
+
+                /*
+                 * DIRECT LINK
+                 * Fee Payment yahan direct clickable hai.
+                 */
+
+                if (!item.dropdown) {
+                  return (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={closeMenu}
+                      className="rounded-xl px-4 py-3.5 text-sm font-bold text-[var(--avm-navy)] transition hover:bg-slate-50"
+                    >
+                      {item.name}
+                    </Link>
+                  );
+                }
+
                 const isOpen = openDropdown === item.name;
 
                 return (
                   <div
                     key={item.name}
-                    className="border-b border-slate-100 last:border-b-0"
+                    className="border-b border-slate-100"
                   >
+
+                    {/* MOBILE DROPDOWN BUTTON */}
 
                     <button
                       type="button"
@@ -364,7 +433,10 @@ export default function Navbar() {
                       aria-expanded={isOpen}
                       className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm font-bold text-[var(--avm-navy)] transition hover:bg-slate-50"
                     >
-                      <span>{item.name}</span>
+
+                      <span>
+                        {item.name}
+                      </span>
 
                       <span
                         className={`text-xs transition-transform duration-200 ${
@@ -373,10 +445,15 @@ export default function Navbar() {
                       >
                         ▼
                       </span>
+
                     </button>
+
+                    {/* MOBILE DROPDOWN */}
 
                     {isOpen && (
                       <div className="mb-2 ml-3 mr-2 rounded-2xl bg-[var(--avm-cream)] p-2">
+
+                        {/* OVERVIEW */}
 
                         <Link
                           href={item.href}
@@ -386,7 +463,9 @@ export default function Navbar() {
                           {item.name} Overview
                         </Link>
 
-                        {item.dropdown?.map((subItem) => (
+                        {/* SUB ITEMS */}
+
+                        {item.dropdown.map((subItem) => (
                           <Link
                             key={subItem.href}
                             href={subItem.href}
@@ -404,7 +483,7 @@ export default function Navbar() {
                 );
               })}
 
-              {/* LOGIN MOBILE DROPDOWN */}
+              {/* ================= MOBILE LOGIN ================= */}
 
               <div className="border-b border-slate-100">
 
@@ -414,7 +493,10 @@ export default function Navbar() {
                   aria-expanded={openDropdown === "Login"}
                   className="flex w-full items-center justify-between rounded-xl px-4 py-3.5 text-left text-sm font-bold text-[var(--avm-navy)] transition hover:bg-slate-50"
                 >
-                  <span>Login</span>
+
+                  <span>
+                    Login
+                  </span>
 
                   <span
                     className={`text-xs transition-transform duration-200 ${
@@ -425,6 +507,7 @@ export default function Navbar() {
                   >
                     ▼
                   </span>
+
                 </button>
 
                 {openDropdown === "Login" && (
@@ -437,6 +520,7 @@ export default function Navbar() {
                         onClick={closeMenu}
                         className="block rounded-xl px-4 py-3 transition hover:bg-white"
                       >
+
                         <div className="flex items-center justify-between">
 
                           <div className="font-black text-[var(--avm-navy)]">
@@ -450,6 +534,7 @@ export default function Navbar() {
                         </div>
 
                         <div className="mt-1 text-xs leading-5 text-slate-500">
+
                           {item.name === "Parent Login" &&
                             "Fees, results, attendance and notices"}
 
@@ -458,7 +543,9 @@ export default function Navbar() {
 
                           {item.name === "Student Login" &&
                             "Results, attendance and academic information"}
+
                         </div>
+
                       </Link>
                     ))}
 
@@ -467,7 +554,7 @@ export default function Navbar() {
 
               </div>
 
-              {/* APPLY NOW */}
+              {/* ================= MOBILE APPLY NOW ================= */}
 
               <Link
                 href="/admissions/apply"
